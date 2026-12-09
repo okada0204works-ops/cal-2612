@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岡山の振袖 他社の催事カレンダー（2026年11月・12月）</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--text-primary:#1a1a1a;--text-secondary:#666;--bg-neutral:#f1efe8;--border:rgba(11,11,11,.12)}
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text-primary);max-width:420px;margin:16px auto;padding:0 12px}
+h1{font-size:18px;font-weight:500;margin:0 0 4px}
+.note{font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kp{background:var(--bg-neutral);border-radius:8px;padding:8px 10px}.kp .l{font-size:12px;color:var(--text-secondary)}.kp .v{font-size:20px;font-weight:500}.kp .s{font-size:12px;color:var(--text-secondary)}
+.wk{display:grid;grid-template-columns:84px 36px minmax(0,1fr);gap:6px;align-items:center;padding:6px 4px;border-bottom:.5px solid var(--border);font-size:13px}.wk.k{background:var(--bg-neutral)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dh{font-size:11px;color:var(--text-secondary);text-align:center}
+.c{min-height:58px;border:.5px solid var(--border);border-radius:6px;padding:2px;cursor:pointer}.c.off{background:var(--bg-neutral)}.c.k{border:1.5px solid var(--text-primary)}.c.sel{outline:2px solid #257de0}
+.n{font-size:11px;color:var(--text-secondary)}.c.off .n{color:var(--text-primary);font-weight:500}
+.ch{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.t{font-size:11px;line-height:13px;min-width:15px;padding:0 1px;text-align:center;border-radius:3px;font-style:normal;display:inline-block;border:1px solid}
+.lg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--text-secondary);margin:4px 0 8px}.lg span{display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<h1>岡山の振袖 他社の催事カレンダー（2026年11月・12月）</h1>
+<div class="note">対象：岡山県内（県北を除く）で、その日に広告を出して集客している振袖の催事・キャンペーン。自社店舗での開催も含む。広告のない常設フェア、県北、香川、日程も広告期間も不明なものは除く。開催期間の記載がない会社（nishikiya・大進創寫舘）は広告が出ている期間をキャンペーンとして表示。調査日 2026/12/10（競合調査シート広告ログ12/9時点＋各社公式）。</div>
+<div class="kpi" id="kpi"></div>
+<div class="lg" id="lg"></div>
+<div class="lg"><span><i class="t" style="background:#888780;border-color:#888780;color:#fff">例</i>期間を決めた催事</span><span><i class="t" style="border-color:#888780;color:#888780">例</i>広告で打ち出しているキャンペーン</span></div>
+<div style="font-size:14px;font-weight:500;margin:6px 0 4px">休日ごとの社数</div>
+<div id="wl" style="margin-bottom:16px"></div>
+<div id="m11"></div>
+<div id="m12" style="margin-top:14px"></div>
+<div id="det" style="margin-top:12px;font-size:13px;border-top:.5px solid var(--border);padding-top:8px;color:var(--text-secondary)">日付をタップすると会場と特典が出ます。太枠は好一の開催日です</div>
+<div class="note" style="margin-top:12px">カレンダー外：林屋 第2弾 12/10〜14（坂出＝香川）／やしま 津山店（県北。11月の広告は津山向けのみ）／花あかり 津山向け広告（県北）／MODEの11月試着会（広告11/4〜27はあるが岡山の日程未確認）／林屋 児島店の大決算市11/19〜23（振袖なし）</div>
+<script>
+const C={"好一":["好","#232323"],"一蔵":["一","#257de0"],"恵利":["恵","#e0631f"],"ハーツ":["ハ","#00967a"],"花あかり":["花","#c98900"],"紀久屋":["紀","#d4538a"],"アイアイ":["ア","#6a4ce2"],"林屋":["林","#8b4a1c"],"MODE":["モ","#0a7fb0"],"フォセット":["フ","#5f5e5a"],"やしま":["や","#4f7a00"],"nishikiya":["錦","#b0302a"],"大進":["大","#7a5c9e"]};
+const D=(m,d)=>new Date(2026,m-1,d);
+const rng=(a,b,skip)=>{const sk=[].concat(skip===undefined?[]:skip);let o=[];for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1)){if(sk.includes(x.getDay()))continue;o.push(new Date(x))}return o};
+const E=[
+["好一","ev","岡山店・城東店（秋EXPO）","事前予約＆親娘来店・ご成約でDiorアイシャドウ",[D(11,21),D(11,22),D(11,23),D(11,28),D(11,29)]],
+["好一","ev","店舗（大祭典）","ご成約でReFaフィンガーアイロンか1万円OFF",[D(12,19),D(12,20)]],
+["好一","ev","岡山プラザホテル（大祭典）","ご成約でReFaフィンガーアイロンか1万円OFF",[D(12,26),D(12,27)]],
+["一蔵","ev","ワシントンホテルプラザ11F（古典柄振袖祭）","事前予約＆親子来場でReFaハートブラシ、10万円均一",[...rng(D(11,12),D(11,15),2),...rng(D(11,26),D(11,30),2)]],
+["一蔵","ev","ワシントンホテルプラザ11F（振袖メガ祭典）","事前予約＆親子来場でReFaハートブラシ、98,000円均一（先着10名）",[...rng(D(12,4),D(12,6),2),...rng(D(12,18),D(12,28),2)]],
+["恵利","ev","コンベックス岡山（プレミアムフェア）","親娘来場でフランフランのミラーか韓国コスメ",[D(11,28),D(11,29)]],
+["恵利","ev","シンフォニー店・倉敷笹沖店（振袖大祭典）","親娘来場でコスメかコーヒーカード、Winter SALE",rng(D(12,5),D(12,20))],
+["恵利","ev","岡山コンベンションセンター（プレミアムフェア）","親娘来場でコスメかコーヒーカード、ヘアアレンジ無料、Winter SALE",[D(12,26),D(12,27)]],
+["ハーツ","ev","エスパス岡山3F（特別ご招待会）","最大5万円OFF、先着10名98,000円、親子予約でDiorリップ",[D(11,14),D(11,15),D(11,28),D(11,29)]],
+["ハーツ","ev","エスパス岡山3F（岡山振袖BIG展）","Diorリップ、家族3名以上でコーヒーギフト2,500円分、最大5万円OFF、ヘアアレンジ無料",[D(12,12),D(12,13),D(12,26),D(12,27)]],
+["花あかり","ev","コンベックス岡山","特典は未確認",[D(11,21),D(11,22),D(11,23)]],
+["紀久屋","ev","コンベックス岡山","特典は未確認",[D(12,26),D(12,27)]],
+["アイアイ","ev","自社スタジオ（振袖試着会）","前撮り＆当日ヘア着付け無料、小物追加料金なし",[D(11,28),D(11,29)]],
+["林屋","ev","児島店（倉敷）振袖レンタルBIG SALE（飯山店と同時）","親娘来場でJILL STUARTコスメ、ご成約でデパコス、16大特典",[...rng(D(11,26),D(11,30)),...rng(D(12,3),D(12,7))]],
+["MODE","ev","イオンモール岡山店（ヘアセット付き試着会）","無料ヘアアレンジ付き試着、親娘来店・枠数限定（12月の広告は12/8〜）",[D(12,12),D(12,20),D(12,27)]],
+["フォセット","cp","ブラックフライデーセール（11/7〜29）","振袖レンタルフルセット2万円OFF＋来場でrom&ndリップ",rng(D(11,7),D(11,29))],
+["フォセット","cp","当日お支度枠は早い者勝ち（12月末まで）","式当日と撮影時のお支度無料、レンタルで前撮りプラン無料",rng(D(12,1),D(12,31))],
+["やしま","cp","倉敷店・ゆめタウン倉敷（振袖フェスタ 12/31まで）","WEB予約でご成約金額から1万円割引、予約＆親娘来場でReFaハートブラシかQUO2,000円（広告は12/4〜、火曜定休）",rng(D(12,4),D(12,31),2)],
+["nishikiya","cp","岡山店・倉敷店（振袖大展示会開催中）","肌着・裾よけ・足袋プレゼント（広告期間で表示、開催期間の記載なし、水曜定休）",[...rng(D(11,23),D(11,27),3),...rng(D(12,3),D(12,31),3)]],
+["大進","cp","岡山店・岡山市北区大元上町（秋の新作振袖大展示会）","親子来館でコーヒーギフト2,000円分・rom&ndアイシャドウ・ミラーから1つ、当日お支度・前撮り0円（広告10/31〜11/27頃、水木定休）",rng(D(11,1),D(11,27),[3,4])],
+["大進","cp","岡山店・岡山市北区大元上町（冬の新作振袖大展示会）","新作振袖50%OFF〜、当日お支度・前撮り0円、来館プレゼント、割引ガチャ（広告11/30〜配信中、年内営業12/24まで、水木定休）",rng(D(11,30),D(12,24),[3,4])]];
+const HOL=["2026-11-3","2026-11-23"],key=x=>x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate(),map={};
+E.forEach(([co,ty,v,o,ds])=>ds.forEach(d=>(map[key(d)]=map[key(d)]||[]).push([co,ty,v,o])));
+const chip=(c,ty)=>ty==="cp"?`<i class="t" style="border-color:${C[c][1]};color:${C[c][1]}">${C[c][0]}</i>`:`<i class="t" style="background:${C[c][1]};border-color:${C[c][1]};color:#fff">${C[c][0]}</i>`;
+document.getElementById('lg').innerHTML=Object.keys(C).map(k=>`<span>${chip(k,"ev")}${k}</span>`).join('');
+function pick(list){const s={};list.forEach(([c,t])=>{if(!(c in s)||t==="ev")s[c]=t});return s}
+function comp(ds){const s=pick(ds.flatMap(d=>map[key(d)]||[]));const ko="好一" in s;delete s["好一"];const cs=Object.keys(s).sort((a,b)=>(s[a]==="ev"?0:1)-(s[b]==="ev"?0:1));return {s,cs,ko}}
+const P=[["11月前半 11/21〜23",[D(11,21),D(11,22),D(11,23)]],["12月前半 12/19・20",[D(12,19),D(12,20)]],["11月後半 11/28・29",[D(11,28),D(11,29)]],["12月後半 12/26・27",[D(12,26),D(12,27)]]];
+document.getElementById('kpi').innerHTML=P.map(([l,ds])=>{const {s,cs}=comp(ds);const ev=cs.filter(c=>s[c]==="ev").length,cp=cs.length-ev;return `<div class="kp"><div class="l">${l}</div><div class="v">${cs.length}社</div><div class="s">催事${ev}＋キャンペーン${cp}</div><div class="s">${cs.join('、')}</div></div>`}).join('');
+const W=[["11/1（日）",[D(11,1)]],["11/3（祝）",[D(11,3)]],["11/7・8",[D(11,7),D(11,8)]],["11/14・15",[D(11,14),D(11,15)]],["11/21〜23",[D(11,21),D(11,22),D(11,23)]],["11/28・29",[D(11,28),D(11,29)]],["12/5・6",[D(12,5),D(12,6)]],["12/12・13",[D(12,12),D(12,13)]],["12/19・20",[D(12,19),D(12,20)]],["12/26・27",[D(12,26),D(12,27)]]];
+document.getElementById('wl').innerHTML=W.map(([l,ds])=>{const {s,cs,ko}=comp(ds);
+return `<div class="wk${ko?' k':''}"><div>${l}${ko?'<br><span style="font-size:11px;color:var(--text-secondary)">好一開催</span>':''}</div><div style="font-weight:500">${cs.length}社</div><div style="display:flex;flex-wrap:wrap;gap:3px">${cs.map(c=>chip(c,s[c])).join('')||'<span style="color:var(--text-secondary)">なし</span>'}</div></div>`}).join('');
+function month(m,el){const f=D(m,1),n=new Date(2026,m,0).getDate();
+let h=`<div style="font-size:14px;font-weight:500;margin-bottom:4px">2026年${m}月</div><div class="cal">`+"日月火水木金土".split('').map(w=>`<div class="dh">${w}</div>`).join('');
+for(let i=0;i<f.getDay();i++)h+='<div></div>';
+for(let d=1;d<=n;d++){const x=D(m,d),k=key(x),ev=map[k]||[],off=x.getDay()%6===0||HOL.includes(k),ko=ev.some(e=>e[0]==="好一");
+const s=pick(ev);const cos=Object.keys(s).sort((a,b)=>a==="好一"?-1:b==="好一"?1:(s[a]==="ev"?0:1)-(s[b]==="ev"?0:1));
+h+=`<div class="c${off?' off':''}${ko?' k':''}" data-k="${k}" data-l="${m}/${d}"><div class="n">${d}</div><div class="ch">${cos.map(c=>chip(c,s[c])).join('')}</div></div>`}
+el.innerHTML=h+'</div>'}
+month(11,document.getElementById('m11'));month(12,document.getElementById('m12'));
+const det=document.getElementById('det');
+document.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.c.sel').forEach(s=>s.classList.remove('sel'));c.classList.add('sel');
+const ev=map[c.dataset.k]||[];det.style.color='var(--text-primary)';det.innerHTML=`<div style="font-weight:500;margin-bottom:4px">${c.dataset.l}</div>`+(ev.length?ev.map(([co,t,v,o])=>`<div style="display:flex;gap:6px;align-items:flex-start;padding:3px 0">${chip(co,t)}<div><div>${co}：${v}</div><div style="color:var(--text-secondary);font-size:12px">${o}</div></div></div>`).join(''):'<div style="color:var(--text-secondary)">広告を出している催事はありません</div>')}));
+</script>
+</body>
+</html>
