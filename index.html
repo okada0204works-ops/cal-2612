@@ -18,48 +18,75 @@ h1{font-size:18px;font-weight:500;margin:0 0 4px}
 .ch{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
 .t{font-size:11px;line-height:13px;min-width:15px;padding:0 1px;text-align:center;border-radius:3px;font-style:normal;display:inline-block;border:1px solid}
 .lg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--text-secondary);margin:4px 0 8px}.lg span{display:flex;align-items:center;gap:4px}
+
+body{max-width:1240px;margin:10px auto;background:#fff}
+.sub{font-size:12px;color:var(--text-secondary);margin-bottom:8px}
+.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.kp{padding:6px 10px}
+.main{display:grid;gap:14px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
+.tabs{display:none}
+.det{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+.dt{font-size:16px;font-weight:600;margin-bottom:4px}.dt span{font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:8px}
+.it{display:flex;gap:7px;align-items:flex-start;padding:5px 0;border-top:.5px solid var(--border)}.it>.t{margin-top:2px}
+.nm{font-weight:600;line-height:1.35}.nm span{font-weight:400;font-size:12px;color:var(--text-secondary);margin-left:6px}
+.of{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.45;margin-top:2px}
+.tg{flex:none;font-size:11px;font-weight:600;line-height:16px;padding:0 5px;border-radius:3px}
+.tg.r{background:#d8f0e6;color:#00674f}.tg.s{background:#fde6d2;color:#93410c}.tg.u{background:#eceae3;color:#5f5e5a}
+.nt{font-size:11px;color:var(--text-secondary);margin-top:2px}
+details{font-size:13px;margin-top:6px}summary{cursor:pointer;color:var(--text-secondary)}.main+.lg{margin-top:10px}
+@media(max-width:1399px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tabs{display:flex;gap:6px;grid-column:1/-1}.tabs button{font:inherit;font-size:13px;padding:4px 16px;border:1px solid var(--border);border-radius:6px;background:#fff;color:inherit;cursor:pointer}.tabs button.on{background:#232323;color:#fff}
+body[data-m="11"] #m12,body[data-m="12"] #m11{display:none}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.main{grid-template-columns:minmax(0,1fr)}.det{position:static;max-height:none}}
+.c.k{border:.5px solid var(--text-primary);box-shadow:0 0 0 1.5px var(--text-primary)}.c{min-height:44px;min-width:0}.main .cal{gap:4px}
+.kp{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.kp .l{width:100%}.kp .s:last-child{display:none}
+.kpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:599px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
 <h1>岡山の振袖 他社の催事カレンダー（2026年11月・12月）</h1>
-<div class="note">対象：岡山県内（県北を除く）で、その日に広告を出して集客している振袖の催事・キャンペーン。自社店舗での開催も含む。広告のない常設フェア、県北、香川、日程も広告期間も不明なものは除く。開催期間の記載がない会社（nishikiya・大進創寫舘）は広告が出ている期間をキャンペーンとして表示。調査日 2026/12/10（競合調査シート広告ログ12/9時点＋各社公式）。</div>
+<div class="sub">日付を押すと、その日の会場と特典が右に出ます。太枠は好一の開催日</div>
 <div class="kpi" id="kpi"></div>
+<div class="main">
+<div class="tabs"><button data-m="11">11月</button><button data-m="12">12月</button></div>
+<div id="m11" class="mon"></div>
+<div id="m12" class="mon"></div>
+<div id="det" class="det"></div>
+</div>
+<div class="lg"><span><i class="t" style="background:#888780;border-color:#888780;color:#fff">例</i>催事</span><span><i class="t" style="border-color:#888780;color:#888780">例</i>キャンペーン</span><span><b class="tg r">来店</b>来店・試着だけでもらえる</span><span><b class="tg s">成約</b>ご成約が条件（割引を含む）</span><span><b class="tg u">条件未確認</b></span></div>
 <div class="lg" id="lg"></div>
-<div class="lg"><span><i class="t" style="background:#888780;border-color:#888780;color:#fff">例</i>期間を決めた催事</span><span><i class="t" style="border-color:#888780;color:#888780">例</i>広告で打ち出しているキャンペーン</span></div>
-<div style="font-size:14px;font-weight:500;margin:6px 0 4px">休日ごとの社数</div>
-<div id="wl" style="margin-bottom:16px"></div>
-<div id="m11"></div>
-<div id="m12" style="margin-top:14px"></div>
-<div id="det" style="margin-top:12px;font-size:13px;border-top:.5px solid var(--border);padding-top:8px;color:var(--text-secondary)">日付をタップすると会場と特典が出ます。太枠は好一の開催日です</div>
-<div class="note" style="margin-top:12px">カレンダー外：林屋 第2弾 12/10〜14（坂出＝香川）／やしま 津山店（県北。11月の広告は津山向けのみ）／花あかり 津山向け広告（県北）／MODEの11月試着会（広告11/4〜27はあるが岡山の日程未確認）／林屋 児島店の大決算市11/19〜23（振袖なし）</div>
+<details><summary>休日ごとの社数</summary><div id="wl"></div></details>
+<details><summary>調べた範囲と注記</summary>
+<div class="note">対象：岡山県内（県北を除く）で、その日に広告を出して集客している振袖の催事・キャンペーン。自社店舗での開催も含む。広告のない常設フェア、県北、香川、日程も広告期間も不明なものは除く。開催期間の記載がない会社（nishikiya・大進創寫舘）は広告が出ている期間をキャンペーンとして表示。調査日 2026/12/10（競合調査シート広告ログ＋各社公式）。</div>
+<div class="note">特典の区分：広告と公式ページの記載で分けた。「親子来場で」など来店が条件のものは来店、割引・均一価格・レンタルに付くサービスは成約とした。</div>
+<div class="note">カレンダー外：林屋 第2弾 12/10〜14（坂出＝香川）／やしま 津山店（県北。11月の広告は津山向けのみ）／花あかり 津山向け広告（県北）／MODEの11月試着会（広告11/4〜27はあるが岡山の日程未確認）／林屋 児島店の大決算市11/19〜23（振袖なし）</div>
+</details>
 <script>
 const C={"好一":["好","#232323"],"一蔵":["一","#257de0"],"恵利":["恵","#e0631f"],"ハーツ":["ハ","#00967a"],"花あかり":["花","#c98900"],"紀久屋":["紀","#d4538a"],"アイアイ":["ア","#6a4ce2"],"林屋":["林","#8b4a1c"],"MODE":["モ","#0a7fb0"],"フォセット":["フ","#5f5e5a"],"やしま":["や","#4f7a00"],"nishikiya":["錦","#b0302a"],"大進":["大","#7a5c9e"]};
 const D=(m,d)=>new Date(2026,m-1,d);
 const rng=(a,b,skip)=>{const sk=[].concat(skip===undefined?[]:skip);let o=[];for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1)){if(sk.includes(x.getDay()))continue;o.push(new Date(x))}return o};
 const E=[
-["好一","ev","岡山店・城東店（秋EXPO）","事前予約＆親娘来店・ご成約でDiorアイシャドウ",[D(11,21),D(11,22),D(11,23),D(11,28),D(11,29)]],
-["好一","ev","店舗（大祭典）","ご成約でReFaフィンガーアイロンか1万円OFF",[D(12,19),D(12,20)]],
-["好一","ev","岡山プラザホテル（大祭典）","ご成約でReFaフィンガーアイロンか1万円OFF",[D(12,26),D(12,27)]],
-["一蔵","ev","ワシントンホテルプラザ11F（古典柄振袖祭）","事前予約＆親子来場でReFaハートブラシ、10万円均一",[...rng(D(11,12),D(11,15),2),...rng(D(11,26),D(11,30),2)]],
-["一蔵","ev","ワシントンホテルプラザ11F（振袖メガ祭典）","事前予約＆親子来場でReFaハートブラシ、98,000円均一（先着10名）",[...rng(D(12,4),D(12,6),2),...rng(D(12,18),D(12,28),2)]],
-["恵利","ev","コンベックス岡山（プレミアムフェア）","親娘来場でフランフランのミラーか韓国コスメ",[D(11,28),D(11,29)]],
-["恵利","ev","シンフォニー店・倉敷笹沖店（振袖大祭典）","親娘来場でコスメかコーヒーカード、Winter SALE",rng(D(12,5),D(12,20))],
-["恵利","ev","岡山コンベンションセンター（プレミアムフェア）","親娘来場でコスメかコーヒーカード、ヘアアレンジ無料、Winter SALE",[D(12,26),D(12,27)]],
-["ハーツ","ev","エスパス岡山3F（特別ご招待会）","最大5万円OFF、先着10名98,000円、親子予約でDiorリップ",[D(11,14),D(11,15),D(11,28),D(11,29)]],
-["ハーツ","ev","エスパス岡山3F（岡山振袖BIG展）","Diorリップ、家族3名以上でコーヒーギフト2,500円分、最大5万円OFF、ヘアアレンジ無料",[D(12,12),D(12,13),D(12,26),D(12,27)]],
-["花あかり","ev","コンベックス岡山","特典は未確認",[D(11,21),D(11,22),D(11,23)]],
-["紀久屋","ev","コンベックス岡山","特典は未確認",[D(12,26),D(12,27)]],
-["アイアイ","ev","自社スタジオ（振袖試着会）","前撮り＆当日ヘア着付け無料、小物追加料金なし",[D(11,28),D(11,29)]],
-["林屋","ev","児島店（倉敷）振袖レンタルBIG SALE（飯山店と同時）","親娘来場でJILL STUARTコスメ、ご成約でデパコス、16大特典",[...rng(D(11,26),D(11,30)),...rng(D(12,3),D(12,7))]],
-["MODE","ev","イオンモール岡山店（ヘアセット付き試着会）","無料ヘアアレンジ付き試着、親娘来店・枠数限定（12月の広告は12/8〜）",[D(12,12),D(12,20),D(12,27)]],
-["フォセット","cp","ブラックフライデーセール（11/7〜29）","振袖レンタルフルセット2万円OFF＋来場でrom&ndリップ",rng(D(11,7),D(11,29))],
-["フォセット","cp","当日お支度枠は早い者勝ち（12月末まで）","式当日と撮影時のお支度無料、レンタルで前撮りプラン無料",rng(D(12,1),D(12,31))],
-["やしま","cp","倉敷店・ゆめタウン倉敷（振袖フェスタ 12/31まで）","WEB予約でご成約金額から1万円割引、予約＆親娘来場でReFaハートブラシかQUO2,000円（広告は12/4〜、火曜定休）",rng(D(12,4),D(12,31),2)],
-["nishikiya","cp","岡山店・倉敷店（振袖大展示会開催中）","肌着・裾よけ・足袋プレゼント（広告期間で表示、開催期間の記載なし、水曜定休）",[...rng(D(11,23),D(11,27),3),...rng(D(12,3),D(12,31),3)]],
-["大進","cp","岡山店・岡山市北区大元上町（秋の新作振袖大展示会）","親子来館でコーヒーギフト2,000円分・rom&ndアイシャドウ・ミラーから1つ、当日お支度・前撮り0円（広告10/31〜11/27頃、水木定休）",rng(D(11,1),D(11,27),[3,4])],
-["大進","cp","岡山店・岡山市北区大元上町（冬の新作振袖大展示会）","新作振袖50%OFF〜、当日お支度・前撮り0円、来館プレゼント、割引ガチャ（広告11/30〜配信中、年内営業12/24まで、水木定休）",rng(D(11,30),D(12,24),[3,4])]];
+["好一","ev","岡山店・城東店（秋EXPO）",[["成約","Diorアイシャドウ（事前予約＆親娘来店のうえ、22万円以上のご成約）"]],[D(11,21),D(11,22),D(11,23),D(11,28),D(11,29)]],
+["好一","ev","店舗（大祭典）",[["成約","ReFaフィンガーアイロンか1万円OFF（事前予約＆親娘来店のうえ、22万円以上のご成約）"]],[D(12,19),D(12,20)]],
+["好一","ev","岡山プラザホテル（大祭典）",[["成約","ReFaフィンガーアイロンか1万円OFF（事前予約＆親娘来店のうえ、22万円以上のご成約）"]],[D(12,26),D(12,27)]],
+["一蔵","ev","ワシントンホテルプラザ11F（古典柄振袖祭）",[["来店","ReFaハートブラシ（事前予約＆親子来場）"],["成約","10万円均一"]],[...rng(D(11,12),D(11,15),2),...rng(D(11,26),D(11,30),2)]],
+["一蔵","ev","ワシントンホテルプラザ11F（振袖メガ祭典）",[["来店","ReFaハートブラシ（事前予約＆親子来場）"],["成約","98,000円均一（先着10名）"]],[...rng(D(12,4),D(12,6),2),...rng(D(12,18),D(12,28),2)]],
+["恵利","ev","コンベックス岡山（プレミアムフェア）",[["来店","フランフランのミラーか韓国コスメ（親娘来場）"]],[D(11,28),D(11,29)]],
+["恵利","ev","シンフォニー店・倉敷笹沖店（振袖大祭典）",[["来店","コスメかコーヒーカード（親娘来場）"],["成約","Winter SALE、15万円以上のご契約で最大6万円分の特典"]],rng(D(12,5),D(12,20))],
+["恵利","ev","岡山コンベンションセンター（プレミアムフェア）",[["来店","コスメかコーヒーチケット（親娘来場）、ヘアアレンジ無料体験"],["成約","Winter SALE"]],[D(12,26),D(12,27)]],
+["ハーツ","ev","エスパス岡山3F（特別ご招待会）",[["来店","Diorリップ（親子で予約来場）"],["成約","最大5万円OFF、フルセット98,000円（先着10名）"]],[D(11,14),D(11,15),D(11,28),D(11,29)]],
+["ハーツ","ev","エスパス岡山3F（岡山振袖BIG展）",[["来店","Diorリップ（親子で予約来場）、家族3名以上でコーヒーギフト2,500円分、ヘアアレンジ無料体験"],["成約","最大5万円OFF、フルセット98,000円（先着10名）"]],[D(12,12),D(12,13),D(12,26),D(12,27)]],
+["花あかり","ev","コンベックス岡山",[["条件未確認","特典は確認できていません"]],[D(11,21),D(11,22),D(11,23)]],
+["紀久屋","ev","コンベックス岡山",[["条件未確認","特典は確認できていません"]],[D(12,26),D(12,27)]],
+["アイアイ","ev","自社スタジオ（振袖試着会）",[["成約","前撮り＆当日ヘア着付け無料、小物追加料金なし"]],[D(11,28),D(11,29)]],
+["林屋","ev","児島店（倉敷）振袖レンタルBIG SALE（飯山店と同時）",[["来店","JILL STUARTコスメ（事前予約＆親娘来場）"],["成約","DiorやCHANELのコスメ、16大特典（卒業袴レンタル無料など）"]],[...rng(D(11,26),D(11,30)),...rng(D(12,3),D(12,7))]],
+["MODE","ev","イオンモール岡山店（ヘアセット付き試着会）",[["来店","ヘアアレンジ無料の試着（親娘来店・枠数限定）"]],"12月の広告は12/8〜",[D(12,12),D(12,20),D(12,27)]],
+["フォセット","cp","ブラックフライデーセール（11/7〜29）",[["来店","rom&ndリップ"],["成約","レンタルフルセット2万円OFF、前撮り・当日お支度無料"]],rng(D(11,7),D(11,29))],
+["フォセット","cp","当日お支度枠は早い者勝ち（12月末まで）",[["成約","当日と撮影時のお支度無料、レンタルで前撮りプラン無料"]],rng(D(12,1),D(12,31))],
+["やしま","cp","倉敷店・ゆめタウン倉敷（振袖フェスタ 12/31まで）",[["来店","ReFaハートブラシかQUOカード2,000円分（予約＆親娘来場）"],["成約","WEB予約で1万円割引"]],"広告は12/4〜、火曜定休",rng(D(12,4),D(12,31),2)],
+["nishikiya","cp","岡山店・倉敷店（振袖大展示会開催中）",[["条件未確認","肌着・裾よけ・足袋プレゼント"]],"広告が出ている期間で表示、水曜定休",[...rng(D(11,23),D(11,27),3),...rng(D(12,3),D(12,31),3)]],
+["大進","cp","岡山店・岡山市北区大元上町（秋の新作振袖大展示会）",[["来店","コーヒーギフト2,000円分・rom&ndアイシャドウ・ミラーから1つ（親子来館）"],["成約","当日お支度・前撮り0円"]],"広告10/31〜11/27頃、水木定休",rng(D(11,1),D(11,27),[3,4])],
+["大進","cp","岡山店・岡山市北区大元上町（冬の新作振袖大展示会）",[["来店","来館プレゼント（品物は確認できていません）"],["成約","新作振袖50%OFF〜、割引ガチャ、当日お支度・前撮り0円"]],"広告11/30〜、年内営業12/24まで、水木定休",rng(D(11,30),D(12,24),[3,4])]];
 const HOL=["2026-11-3","2026-11-23"],key=x=>x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate(),map={};
-E.forEach(([co,ty,v,o,ds])=>ds.forEach(d=>(map[key(d)]=map[key(d)]||[]).push([co,ty,v,o])));
+E.forEach(r=>{const [co,ty,v,o]=r,ds=r[r.length-1],nt=r.length>5?r[4]:"";ds.forEach(d=>(map[key(d)]=map[key(d)]||[]).push([co,ty,v,o,nt]))});
 const chip=(c,ty)=>ty==="cp"?`<i class="t" style="border-color:${C[c][1]};color:${C[c][1]}">${C[c][0]}</i>`:`<i class="t" style="background:${C[c][1]};border-color:${C[c][1]};color:#fff">${C[c][0]}</i>`;
 document.getElementById('lg').innerHTML=Object.keys(C).map(k=>`<span>${chip(k,"ev")}${k}</span>`).join('');
 function pick(list){const s={};list.forEach(([c,t])=>{if(!(c in s)||t==="ev")s[c]=t});return s}
@@ -79,7 +106,15 @@ el.innerHTML=h+'</div>'}
 month(11,document.getElementById('m11'));month(12,document.getElementById('m12'));
 const det=document.getElementById('det');
 document.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.c.sel').forEach(s=>s.classList.remove('sel'));c.classList.add('sel');
-const ev=map[c.dataset.k]||[];det.style.color='var(--text-primary)';det.innerHTML=`<div style="font-weight:500;margin-bottom:4px">${c.dataset.l}</div>`+(ev.length?ev.map(([co,t,v,o])=>`<div style="display:flex;gap:6px;align-items:flex-start;padding:3px 0">${chip(co,t)}<div><div>${co}：${v}</div><div style="color:var(--text-secondary);font-size:12px">${o}</div></div></div>`).join(''):'<div style="color:var(--text-secondary)">広告を出している催事はありません</div>')}));
+show(c)}));
+function show(c){const ev=(map[c.dataset.k]||[]).slice().sort((a,b)=>(a[0]==="好一"?-1:b[0]==="好一"?1:0));
+const cl={"来店":"r","成約":"s"},n=new Set(ev.map(e=>e[0]).filter(x=>x!=="好一")).size;
+det.innerHTML=`<div class="dt">${c.dataset.l}<span>他社 ${n}社</span></div>`+(ev.length?ev.map(([co,t,v,o,nt])=>`<div class="it">${chip(co,t)}<div><div class="nm">${co}<span>${v}</span></div>${o.map(([g,x])=>`<div class="of"><b class="tg ${cl[g]||'u'}">${g}</b><span>${x}</span></div>`).join('')}${nt?`<div class="nt">${nt}</div>`:''}</div></div>`).join(''):'<div class="nt">広告を出している催事はありません</div>');
+det.scrollTop=0}
+const tabs=document.querySelectorAll('.tabs button');
+function tab(m){document.body.dataset.m=m;tabs.forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.m)));tab("12");
+document.querySelector('.c[data-l="12/26"]').click();
 </script>
 </body>
 </html>
